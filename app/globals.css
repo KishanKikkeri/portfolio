@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /*
+   * Placeholder tokens only — NOT the final brand palette or typeface
+   * pairing. Real color/type decisions are a deliberate design pass
+   * (Phase 4 Homepage / Phase 9 Polish, see the frontend-design skill),
+   * not something to lock in during foundation work. What matters here
+   * is that every component consumes tokens below rather than hardcoded
+   * hex values or font stacks, so a real design pass later is a token
+   * swap, not a rewrite.
+   */
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-muted: #6b6b6b;
+  --color-subtle: #e5e5e5;
+  --color-surface: #fafafa;
+  --color-surface-hover: #f3f3f3;
+  --color-border-strong: #c9c9c9;
+
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+
+/* Visible keyboard focus everywhere (brief section 24), ahead of any
+   component-level styling so nothing can accidentally suppress it. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Graceful-degradation fallback for the loading sequence (brief Phase 2,
+ * Step 9): a plain CSS animation that fades the overlay out on its own
+ * after ~1.6s with no JavaScript required, so it can never get stuck on
+ * screen. GSAP cancels this (`style.animation = "none"`) and takes over
+ * with a richer sequence once it successfully mounts — see
+ * components/animation/LoadingSequence.tsx. Already reduced-motion-safe
+ * for free via the rule above, which forces animation-duration to
+ * 0.01ms.
+ */
+[data-loading-fallback] {
+  animation: loading-fallback-fade 1.6s ease forwards;
+}
+
+@keyframes loading-fallback-fade {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
