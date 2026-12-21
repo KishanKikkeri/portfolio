@@ -13,6 +13,7 @@ const staticRoutes = [
   "/about",
   "/contact",
   "/profile",
+  "/resume",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

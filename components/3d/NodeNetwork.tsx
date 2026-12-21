@@ -1,17 +1,19 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Group } from "three";
+import type { BufferGeometry, Group, LineBasicMaterial, PointsMaterial } from "three";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
+import type { SceneQualityTier } from "@/hooks/useSceneQualityTier";
 
-const NODE_COUNT = 24;
-const CONNECTION_DISTANCE = 1.1;
-
-// Matches --color-foreground in app/globals.css.
 const SCENE_COLOR = "#111111";
 
-/** Deterministic PRNG (Mulberry32) so node distribution stays stable across StrictMode remounts. */
+const TIER_CONFIG = {
+  high: { nodes: 32, connectionDistance: 1.15, pointSize: 0.055, lineOpacity: 0.28 },
+  balanced: { nodes: 22, connectionDistance: 1.1, pointSize: 0.05, lineOpacity: 0.24 },
+  low: { nodes: 12, connectionDistance: 1.25, pointSize: 0.05, lineOpacity: 0.2 },
+} as const;
+
 function createSeededRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
@@ -26,7 +28,6 @@ function generateNodePositions(count: number): Float32Array {
   const rand = createSeededRandom(202604);
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i += 1) {
-    // Distribute within a sphere (not a cube) for an even, non-clumped look.
     const radius = 2.4 * Math.cbrt(rand());
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
@@ -37,7 +38,6 @@ function generateNodePositions(count: number): Float32Array {
   return positions;
 }
 
-/** Connects each node to its nearby neighbors, for a network-graph look rather than a random point cloud. */
 function buildConnections(positions: Float32Array, maxDistance: number): Float32Array {
   const segments: number[] = [];
   const count = positions.length / 3;
@@ -59,38 +59,54 @@ function buildConnections(positions: Float32Array, maxDistance: number): Float32
 }
 
 interface NodeNetworkProps {
-  /** Lower particle/segment budget for low-power devices (brief §23). */
+  qualityTier?: Exclude<SceneQualityTier, "fallback">;
   reducedComplexity?: boolean;
 }
 
-/**
- * The primary 3D scene content (brief Phase 3: "primary scene").
- *
- * An abstract node/connection cluster — reinforces the systems/network
- * identity from brief §8 without needing real project data. This is a
- * placeholder composition, not final art direction (the Phase 2/3
- * visual rule — no locked palette/art-direction yet — still applies).
- */
-export function NodeNetwork({ reducedComplexity = false }: NodeNetworkProps) {
+export function NodeNetwork({
+  qualityTier,
+  reducedComplexity = false,
+}: NodeNetworkProps) {
   const groupRef = useRef<Group>(null);
+  const pointsGeoRef = useRef<BufferGeometry>(null);
+  const linesGeoRef = useRef<BufferGeometry>(null);
+  const pointsMatRef = useRef<PointsMaterial>(null);
+  const linesMatRef = useRef<LineBasicMaterial>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const nodeCount = reducedComplexity ? Math.round(NODE_COUNT / 2) : NODE_COUNT;
-  const positions = useMemo(() => generateNodePositions(nodeCount), [nodeCount]);
-  const linePositions = useMemo(
-    () => buildConnections(positions, CONNECTION_DISTANCE),
-    [positions],
+  const resolvedTier: Exclude<SceneQualityTier, "fallback"> =
+    qualityTier ?? (reducedComplexity ? "low" : "balanced");
+  const config = TIER_CONFIG[resolvedTier];
+
+  const positions = useMemo(
+    () => generateNodePositions(config.nodes),
+    [config.nodes],
   );
+  const linePositions = useMemo(
+    () => buildConnections(positions, config.connectionDistance),
+    [positions, config.connectionDistance],
+  );
+
+  // Explicit GPU resource disposal on unmount / tier change
+  useEffect(() => {
+    const pGeo = pointsGeoRef.current;
+    const lGeo = linesGeoRef.current;
+    const pMat = pointsMatRef.current;
+    const lMat = linesMatRef.current;
+    return () => {
+      pGeo?.dispose();
+      lGeo?.dispose();
+      pMat?.dispose();
+      lMat?.dispose();
+    };
+  }, [positions, linePositions]);
 
   useFrame((state, delta) => {
     if (!groupRef.current || prefersReducedMotion) return;
 
     const clampedDelta = Math.min(delta, 0.1);
+    groupRef.current.rotation.y += clampedDelta * 0.045;
 
-    // Slow idle rotation.
-    groupRef.current.rotation.y += clampedDelta * 0.05;
-
-    // Subtle scroll-linked tilt (read directly from window to avoid React re-renders).
     const scrollableHeight =
       document.documentElement.scrollHeight - window.innerHeight;
     const scrollProgress =
@@ -98,28 +114,46 @@ export function NodeNetwork({ reducedComplexity = false }: NodeNetworkProps) {
         ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
         : 0;
 
-    // Subtle pointer-reactive parallax smoothed via lerp.
-    const targetX = scrollProgress * 0.4 + state.pointer.y * 0.14;
-    const targetZ = -state.pointer.x * 0.08;
+    // Gentle deterministic depth choreography linked to scroll + pointer
+    const targetDepthZ = -scrollProgress * 1.1;
+    groupRef.current.position.z +=
+      (targetDepthZ - groupRef.current.position.z) *
+      Math.min(1, clampedDelta * 2.5);
+
+    const targetX = scrollProgress * 0.38 + state.pointer.y * 0.12;
+    const targetRotZ = -state.pointer.x * 0.07;
     groupRef.current.rotation.x +=
       (targetX - groupRef.current.rotation.x) * Math.min(1, clampedDelta * 3);
     groupRef.current.rotation.z +=
-      (targetZ - groupRef.current.rotation.z) * Math.min(1, clampedDelta * 3);
+      (targetRotZ - groupRef.current.rotation.z) * Math.min(1, clampedDelta * 3);
   });
 
   return (
     <group ref={groupRef}>
       <points>
-        <bufferGeometry>
+        <bufferGeometry ref={pointsGeoRef}>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.05} color={SCENE_COLOR} sizeAttenuation />
+        <pointsMaterial
+          ref={pointsMatRef}
+          size={config.pointSize}
+          color={SCENE_COLOR}
+          sizeAttenuation
+        />
       </points>
       <lineSegments>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
+        <bufferGeometry ref={linesGeoRef}>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[linePositions, 3]}
+          />
         </bufferGeometry>
-        <lineBasicMaterial color={SCENE_COLOR} transparent opacity={0.25} />
+        <lineBasicMaterial
+          ref={linesMatRef}
+          color={SCENE_COLOR}
+          transparent
+          opacity={config.lineOpacity}
+        />
       </lineSegments>
     </group>
   );

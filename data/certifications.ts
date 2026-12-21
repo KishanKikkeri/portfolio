@@ -5,9 +5,9 @@ import type { Certification } from "./types";
  * credentials. Intentionally avoids presenting training completions as
  * formal industry licensing or fabricating verification URLs/images.
  *
- * NOTE: Google Cloud credential ID `2025H2S10GENAI-SR300129` is kept
- * strictly in internal docs (docs/CONTENT_VERIFICATION.md) rather than
- * exposed publicly until confirmed for public verification.
+ * NOTE: Unconfirmed private Google Cloud credential identifier is withheld
+ * from public UI and source code; recorded solely in internal documentation
+ * (docs/CONTENT_VERIFICATION.md).
  */
 export const certifications: Certification[] = [
   {

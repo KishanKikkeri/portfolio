@@ -5,7 +5,7 @@ import { siteMetadata } from "@/data/site";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-subtle">
+    <footer className="border-t border-subtle print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -36,6 +36,9 @@ export function Footer() {
             </Link>
             <Link href="/about" className="hover:text-foreground hover:underline">
               About
+            </Link>
+            <Link href="/resume" className="hover:text-foreground hover:underline">
+              Résumé
             </Link>
             {socials.map((social) => (
               <a

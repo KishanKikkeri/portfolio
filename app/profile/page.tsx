@@ -11,6 +11,9 @@ import { achievements } from "@/data/achievements";
 import { certifications } from "@/data/certifications";
 import { education } from "@/data/education";
 import { skillCategories } from "@/data/skills";
+import { EXTERNAL_LINKS } from "@/data/links";
+import { isResumePdfAvailable } from "@/lib/assets";
+import { buildProfilePageJsonLd } from "@/lib/structured-data";
 import { EXPERIENCE_TYPE_LABELS } from "@/data/types";
 
 export const metadata: Metadata = {
@@ -59,8 +62,15 @@ export default function ProfilePage() {
     (p) => p.detailLevel === "case-study",
   ).length;
 
+  const pdfAvailable = isResumePdfAvailable();
+  const profileLd = buildProfilePageJsonLd();
+
   return (
     <Container className="py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileLd) }}
+      />
       <div className="flex flex-wrap items-start justify-between gap-6 border-b border-subtle pb-10">
         <PageHeader
           eyebrow="Recruiter Fast-Track · Zero Animation"
@@ -76,6 +86,21 @@ export default function ProfilePage() {
           >
             GitHub ↗
           </a>
+          <Link
+            href="/resume"
+            className="rounded-full border border-subtle px-4 py-2 text-foreground hover:border-foreground"
+          >
+            Résumé
+          </Link>
+          {pdfAvailable ? (
+            <a
+              href={EXTERNAL_LINKS.resumePdfPublicPath}
+              download
+              className="rounded-full border border-subtle px-4 py-2 text-foreground hover:border-foreground"
+            >
+              PDF ↓
+            </a>
+          ) : null}
           <Link
             href="/contact"
             className="rounded-full border border-subtle px-4 py-2 text-foreground hover:border-foreground"
@@ -316,8 +341,9 @@ export default function ProfilePage() {
           <ContactDetails />
         </div>
         <p className="mt-4 text-xs text-muted">
-          Résumé PDF download, LinkedIn, and direct email contact form
-          integration are reserved for Phase 7.
+          {pdfAvailable
+            ? "Approved PDF résumé download is available above."
+            : "A print-friendly HTML résumé is available at /resume. Approved PDF download unlocks once public/documents/kishan-resume.pdf is added."}
         </p>
       </section>
     </Container>

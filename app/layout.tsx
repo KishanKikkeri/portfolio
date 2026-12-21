@@ -7,9 +7,16 @@ import { CustomCursor } from "@/components/animation/CustomCursor";
 import { NavBar } from "@/components/navigation/NavBar";
 import { Footer } from "@/components/navigation/Footer";
 import { SkipLink } from "@/components/ui/SkipLink";
+import { AnalyticsScript } from "@/components/analytics/AnalyticsScript";
 import { siteMetadata } from "@/data/site";
+import {
+  buildPersonJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/structured-data";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+
+const isLocalSiteUrl = siteMetadata.siteUrl.includes("localhost");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -18,6 +25,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteMetadata.name}`,
   },
   description: siteMetadata.description,
+  ...(isLocalSiteUrl ? {} : { alternates: { canonical: "/" } }),
   openGraph: {
     title: `${siteMetadata.name} — ${siteMetadata.role}`,
     description: siteMetadata.description,
@@ -30,15 +38,25 @@ export const metadata: Metadata = {
     description: siteMetadata.description,
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isLocalSiteUrl,
+    follow: !isLocalSiteUrl,
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const personLd = buildPersonJsonLd();
+  const websiteLd = buildWebSiteJsonLd();
+
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([personLd, websiteLd]),
+          }}
+        />
+        <AnalyticsScript />
         <ExperienceProvider>
           <SmoothScrollProvider>
             <ExperienceBootstrap>

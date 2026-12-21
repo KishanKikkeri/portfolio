@@ -7,6 +7,12 @@ import { ProjectSection } from "@/components/projects/ProjectSection";
 import { ProjectListSection } from "@/components/projects/ProjectListSection";
 import { ProjectStatusBadge } from "@/components/projects/ProjectStatusBadge";
 import { ArchitectureDiagramView } from "@/components/projects/ArchitectureDiagramView";
+import { FlagshipArtwork } from "@/components/media/FlagshipArtwork";
+import { getProjectRepoMetadata } from "@/lib/github";
+import {
+  buildBreadcrumbJsonLd,
+  buildProjectJsonLd,
+} from "@/lib/structured-data";
 import {
   getProjectBySlug,
   getRelatedProjects,
@@ -63,9 +69,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const relatedAchievements = project.relatedAchievementIds?.length
     ? achievements.filter((a) => project.relatedAchievementIds?.includes(a.id))
     : [];
+  const repoMeta = await getProjectRepoMetadata(project.slug);
+  const projectLd = buildProjectJsonLd(project);
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: project.name, path: `/projects/${project.slug}` },
+  ]);
 
   return (
     <Container className="py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([projectLd, breadcrumbLd]),
+        }}
+      />
       <Link
         href="/projects"
         className="inline-block text-xs uppercase tracking-widest text-muted underline-offset-4 hover:text-foreground hover:underline"
@@ -150,7 +169,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </div>
         ) : null}
+
+        {repoMeta ? (
+          <p className="mt-6 text-xs text-muted">
+            Repository metadata ({repoMeta.snapshot.source === "live" ? "live GitHub API" : "verified snapshot"}, {repoMeta.verifiedDate}):{" "}
+            {repoMeta.snapshot.language ? `${repoMeta.snapshot.language} · ` : ""}
+            {repoMeta.snapshot.trackedFiles ? `${repoMeta.snapshot.trackedFiles} tracked files · ` : ""}
+            Last updated {repoMeta.snapshot.updatedAt}
+          </p>
+        ) : null}
       </header>
+
+      <FlagshipArtwork slug={project.slug} className="mt-10" />
 
       <div className="mt-12 flex flex-col gap-12">
         {project.evaluation?.length ? (
@@ -226,7 +256,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             >
               Implementation Status Breakdown
             </h2>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-subtle">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-labelledby="status-breakdown-heading"
+              className="mt-4 overflow-x-auto rounded-lg border border-subtle focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
               <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                 <thead className="border-b border-subtle bg-surface text-xs uppercase tracking-widest text-muted">
                   <tr>
