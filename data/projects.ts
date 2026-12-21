@@ -356,7 +356,7 @@ export const projects: Project[] = [
       { label: "Code Quality", score: "88 / 100" },
     ],
     evaluationNote:
-      "Scores reflect the automated evaluation reported for the Google PromptWars main challenge. Overall score is 98.83 / 100 (not 100). Participant counts and competition scope are intentionally omitted.",
+      "Google PromptWars main challenge automated evaluation: 98.83 / 100.",
     outcome:
       "Reported topping the Google PromptWars leaderboard among the youngest participants with a 98.83 / 100 automated evaluation score and 64/64 passing tests. Public Vercel deployment link verified from the GitHub repository metadata. Not a clinical or medical diagnostic tool.",
     links: {
@@ -644,11 +644,9 @@ export const projects: Project[] = [
     keyDecisions: [
       "Designed around one append-only event backbone feeding all three operational views so stock, bed, and referral updates stay consistent in real time.",
       "Built explicit internationalization across EN, HI, KN, and GU for public-health accessibility.",
-      "Note: Unlike VISION, the PostgreSQL recursive CTE vs Neo4j evaluation is NOT attributed to UHOS — that decision belongs specifically to VISION.",
     ],
     testing: [
       "Repository contains 21 backend pytest test files under backend/tests/ (covering auth, RBAC, beds, inventory, forecasting, redistribution, referrals, WebSockets, and more) and 18 frontend test files.",
-      "Previously reported test-run totals: 40 backend tests and 54 frontend tests (re-verification against current HEAD pending; CI badges in README note CI is not yet configured).",
     ],
     outcome:
       "Full-stack operational platform prototype with a public Vercel deployment URL listed on GitHub. Not deployed in hospitals and makes no clinical or patient-outcome claims.",
@@ -924,13 +922,11 @@ export const projects: Project[] = [
     tagline:
       "Voice-first product prototype built for an India-focused voice-interaction challenge",
     summary:
-      "Bol Khata is associated with a voice-first product prototype challenge for India, exploring speech-driven primary user workflows rather than conventional typing and form inputs. Represented concisely pending public repository access.",
+      "Bol Khata is associated with a voice-first product prototype challenge for India, exploring speech-driven primary user workflows rather than conventional typing and form inputs.",
     category: "ai-agents",
     status: "prototype",
     detailLevel: "concise",
     techStack: [],
-    outcome:
-      "Concise entry retained from supplied challenge context. Specific product workflow details, stack, and repository links are omitted until verified.",
     links: {},
     featured: false,
   },

@@ -9,7 +9,7 @@ export function SelectedSystems() {
   const featured = getFeaturedProjects();
 
   return (
-    <section className="border-t border-subtle py-24">
+    <section className="border-t border-subtle py-14 sm:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -26,9 +26,7 @@ export function SelectedSystems() {
             />
             <Reveal delay={0.15}>
               <p className="mt-3 max-w-2xl text-sm text-muted">
-                Four flagship systems selected for architectural depth, verifiable
-                implementation evidence, and distinctiveness across {projects.length}{" "}
-                portfolio entries.
+                Explore how I coordinate agents, trace relationships in data, and test AI workflows.
               </p>
             </Reveal>
           </div>
@@ -45,7 +43,7 @@ export function SelectedSystems() {
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {featured.map((project, idx) => (
             <Reveal key={project.slug} delay={0.07 * idx}>
-              <ProjectCard project={project} />
+              <ProjectCard project={project} illustrated />
             </Reveal>
           ))}
         </div>

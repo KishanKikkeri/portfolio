@@ -1,15 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /*
-   * Placeholder tokens only — NOT the final brand palette or typeface
-   * pairing. Real color/type decisions are a deliberate design pass
-   * (Phase 4 Homepage / Phase 9 Polish, see the frontend-design skill),
-   * not something to lock in during foundation work. What matters here
-   * is that every component consumes tokens below rather than hardcoded
-   * hex values or font stacks, so a real design pass later is a token
-   * swap, not a rewrite.
-   */
   --color-background: #ffffff;
   --color-foreground: #111111;
   --color-muted: #6b6b6b;
@@ -40,6 +31,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-loading-fallback] { display: none; }
   *,
   *::before,
   *::after {
@@ -75,7 +67,7 @@ body {
 }
 
 @media print {
-  header,
+  .site-header,
   footer,
   [data-loading-fallback] {
     display: none !important;

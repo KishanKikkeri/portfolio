@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useExperience } from "@/lib/experience-state";
 import { LoadingSequence } from "@/components/animation/LoadingSequence";
@@ -20,11 +21,12 @@ import { LoadingSequence } from "@/components/animation/LoadingSequence";
  * sequence is a non-blocking visual layer, not a modal.
  */
 export function ExperienceBootstrap({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const { state, dispatch } = useExperience();
 
   return (
     <>
-      {state.phase === "loading" ? (
+      {pathname === "/" && state.phase === "loading" ? (
         <LoadingSequence
           onComplete={() => dispatch({ type: "SET_PHASE", phase: "home" })}
         />

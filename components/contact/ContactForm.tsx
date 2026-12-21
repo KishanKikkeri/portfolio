@@ -107,27 +107,9 @@ export function ContactForm({
         </Card>
       ) : null}
 
+      {deliveryEnabled && (
       <Card className="p-6 sm:p-8">
-        <div className="mb-6">
-          <h2 className="font-display text-xl font-semibold">Send a Message</h2>
-          {!deliveryEnabled ? (
-            <p
-              role="status"
-              className="mt-2 rounded border border-subtle bg-surface px-3.5 py-2.5 text-xs leading-relaxed text-muted"
-            >
-              Online message delivery is currently disabled because email
-              provider credentials are not configured in this environment. No
-              fake submissions are accepted — please use the confirmed link(s)
-              above instead.
-            </p>
-          ) : (
-            <p className="mt-1 text-sm text-muted">
-              Messages are validated server-side and rate-limited. Private
-              message content is never stored in analytics.
-            </p>
-          )}
-        </div>
-
+        <h2 className="mb-6 font-display text-xl font-semibold">Send a Message</h2>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {/* Honeypot field hidden from real users */}
           <div className="hidden" aria-hidden="true">
@@ -157,7 +139,7 @@ export function ContactForm({
                 required
                 minLength={CONTACT_LIMITS.nameMin}
                 maxLength={CONTACT_LIMITS.nameMax}
-                disabled={!deliveryEnabled || status === "submitting"}
+                disabled={status === "submitting"}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full rounded-md border border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted"
@@ -178,7 +160,7 @@ export function ContactForm({
                 type="email"
                 required
                 maxLength={CONTACT_LIMITS.emailMax}
-                disabled={!deliveryEnabled || status === "submitting"}
+                disabled={status === "submitting"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-md border border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted"
@@ -197,7 +179,7 @@ export function ContactForm({
             <select
               id="contact-subject"
               name="subject"
-              disabled={!deliveryEnabled || status === "submitting"}
+              disabled={status === "submitting"}
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               className="w-full rounded-md border border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted"
@@ -224,7 +206,7 @@ export function ContactForm({
               rows={5}
               minLength={CONTACT_LIMITS.messageMin}
               maxLength={CONTACT_LIMITS.messageMax}
-              disabled={!deliveryEnabled || status === "submitting"}
+              disabled={status === "submitting"}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="w-full rounded-md border border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted"
@@ -247,17 +229,14 @@ export function ContactForm({
 
           <button
             type="submit"
-            disabled={!deliveryEnabled || status === "submitting"}
+            disabled={status === "submitting"}
             className="inline-flex items-center rounded-full border border-foreground bg-foreground px-6 py-2.5 text-xs uppercase tracking-widest text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {status === "submitting"
-              ? "Sending..."
-              : deliveryEnabled
-                ? "Send Message"
-                : "Delivery Not Configured"}
+            {status === "submitting" ? "Sending..." : "Send Message"}
           </button>
         </form>
       </Card>
+      )}
     </div>
   );
 }

@@ -129,7 +129,7 @@ test("key content integrity guardrails remain intact", () => {
     "Orchestrate local-eval disclaimer missing",
   );
   assert.ok(
-    proj.includes("NOT attributed to UHOS"),
+    !/(?:Neo4j|recursive CTE)/i.test(proj.slice(proj.indexOf('slug: "uhos"'), proj.indexOf('slug: "athena"'))),
     "UHOS decision correction missing",
   );
   assert.ok(

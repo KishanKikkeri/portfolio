@@ -6,7 +6,7 @@ import { ContactDetails } from "@/components/sections/ContactDetails";
 
 export function Connect() {
   return (
-    <section className="border-t border-subtle py-24">
+    <section className="border-t border-subtle py-14 sm:py-24">
       <Container className="max-w-2xl text-center">
         <Reveal>
           <p className="text-xs uppercase tracking-widest text-muted">

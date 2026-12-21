@@ -73,7 +73,7 @@ export default function ProfilePage() {
       />
       <div className="flex flex-wrap items-start justify-between gap-6 border-b border-subtle pb-10">
         <PageHeader
-          eyebrow="Recruiter Fast-Track · Zero Animation"
+          eyebrow="Engineering profile"
           title={siteMetadata.name}
           description={`${siteMetadata.role} · ${siteMetadata.tagline}.`}
         />
@@ -116,7 +116,7 @@ export default function ProfilePage() {
           id="metrics-heading"
           className="text-xs uppercase tracking-widest text-muted"
         >
-          Verified & Reported Highlights
+          Highlights
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {EVIDENCE_METRICS.map((m) => (
@@ -335,7 +335,7 @@ export default function ProfilePage() {
           id="contact-heading"
           className="font-display text-xl font-semibold"
         >
-          Confirmed Links & Contact
+          Links & Contact
         </h2>
         <div className="mt-4">
           <ContactDetails />

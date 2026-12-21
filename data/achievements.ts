@@ -26,7 +26,6 @@ export const achievements: Achievement[] = [
     metric: "98.83 / 100",
     description:
       "Reported topping the leaderboard while among the youngest participants with ThoughtGraph. Automated evaluation scored 98.83 / 100 overall (Security 100, Efficiency 100, Alignment 100, Testing 99, Accessibility 98, Code Quality 88) with 64 / 64 reported automated tests passing.",
-    note: "Overall evaluation score is 98.83 / 100, not 100. Participant counts and competition scope are intentionally omitted.",
     relatedProjectSlugs: ["thoughtgraph"],
     featured: true,
   },

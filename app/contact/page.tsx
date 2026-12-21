@@ -10,7 +10,7 @@ import { isContactDeliveryConfigured } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Confirmed contact destinations and message interface for ${siteMetadata.name}.`,
+  description: `Contact ${siteMetadata.name}.`,
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch"
-        description="Confirmed public destinations are listed below. Direct message delivery activates automatically once email provider credentials are configured."
+        description="Explore my work on GitHub or use the links below to review my experience."
       />
 
       <section aria-labelledby="confirmed-links-heading" className="mb-10">
@@ -29,15 +29,17 @@ export default function ContactPage() {
           id="confirmed-links-heading"
           className="mb-4 text-xs uppercase tracking-widest text-muted"
         >
-          Confirmed External Links
+          Find me online
         </h2>
         <ContactDetails />
       </section>
 
-      <ContactForm
-        deliveryEnabled={deliveryEnabled}
-        contactEmail={EXTERNAL_LINKS.contactEmail}
-      />
+      {(deliveryEnabled || EXTERNAL_LINKS.contactEmail) && (
+        <ContactForm
+          deliveryEnabled={deliveryEnabled}
+          contactEmail={EXTERNAL_LINKS.contactEmail}
+        />
+      )}
 
       <div className="mt-12 flex flex-wrap gap-6 border-t border-subtle pt-8 text-sm">
         <Link href="/profile" className="underline-offset-4 hover:underline">

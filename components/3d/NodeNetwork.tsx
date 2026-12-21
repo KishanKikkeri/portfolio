@@ -2,159 +2,72 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { BufferGeometry, Group, LineBasicMaterial, PointsMaterial } from "three";
-import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
+import type { Group } from "three";
 import type { SceneQualityTier } from "@/hooks/useSceneQualityTier";
-
-const SCENE_COLOR = "#111111";
-
-const TIER_CONFIG = {
-  high: { nodes: 32, connectionDistance: 1.15, pointSize: 0.055, lineOpacity: 0.28 },
-  balanced: { nodes: 22, connectionDistance: 1.1, pointSize: 0.05, lineOpacity: 0.24 },
-  low: { nodes: 12, connectionDistance: 1.25, pointSize: 0.05, lineOpacity: 0.2 },
-} as const;
-
-function createSeededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function generateNodePositions(count: number): Float32Array {
-  const rand = createSeededRandom(202604);
-  const positions = new Float32Array(count * 3);
-  for (let i = 0; i < count; i += 1) {
-    const radius = 2.4 * Math.cbrt(rand());
-    const theta = rand() * Math.PI * 2;
-    const phi = Math.acos(2 * rand() - 1);
-    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = radius * Math.cos(phi);
-  }
-  return positions;
-}
-
-function buildConnections(positions: Float32Array, maxDistance: number): Float32Array {
-  const segments: number[] = [];
-  const count = positions.length / 3;
-  for (let i = 0; i < count; i += 1) {
-    const ix = positions[i * 3] ?? 0;
-    const iy = positions[i * 3 + 1] ?? 0;
-    const iz = positions[i * 3 + 2] ?? 0;
-    for (let j = i + 1; j < count; j += 1) {
-      const jx = positions[j * 3] ?? 0;
-      const jy = positions[j * 3 + 1] ?? 0;
-      const jz = positions[j * 3 + 2] ?? 0;
-      const distance = Math.hypot(ix - jx, iy - jy, iz - jz);
-      if (distance < maxDistance) {
-        segments.push(ix, iy, iz, jx, jy, jz);
-      }
-    }
-  }
-  return new Float32Array(segments);
-}
+import { knotRings } from "./knot";
 
 interface NodeNetworkProps {
   qualityTier?: Exclude<SceneQualityTier, "fallback">;
   reducedComplexity?: boolean;
 }
 
+const density = { high: 204, balanced: 156, low: 108 };
+
 export function NodeNetwork({
   qualityTier,
   reducedComplexity = false,
 }: NodeNetworkProps) {
-  const groupRef = useRef<Group>(null);
-  const pointsGeoRef = useRef<BufferGeometry>(null);
-  const linesGeoRef = useRef<BufferGeometry>(null);
-  const pointsMatRef = useRef<PointsMaterial>(null);
-  const linesMatRef = useRef<LineBasicMaterial>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const group = useRef<Group>(null);
+  const pointer = useRef({ x: 0, y: 0 });
+  const tier = qualityTier ?? (reducedComplexity ? "low" : "balanced");
+  const { lines, nodes } = useMemo(() => {
+    const segments: number[] = [];
+    const points: number[] = [];
+    const rings = knotRings(density[tier], tier === "low" ? 24 : 48);
+    rings.forEach((ring, i) => {
+      ring.slice(1).forEach((end, j) => segments.push(...ring[j]!, ...end));
+      if (i % 6 === 0) points.push(...ring[0]!);
+    });
+    return { lines: new Float32Array(segments), nodes: new Float32Array(points) };
+  }, [tier]);
 
-  const resolvedTier: Exclude<SceneQualityTier, "fallback"> =
-    qualityTier ?? (reducedComplexity ? "low" : "balanced");
-  const config = TIER_CONFIG[resolvedTier];
-
-  const positions = useMemo(
-    () => generateNodePositions(config.nodes),
-    [config.nodes],
-  );
-  const linePositions = useMemo(
-    () => buildConnections(positions, config.connectionDistance),
-    [positions, config.connectionDistance],
-  );
-
-  // Explicit GPU resource disposal on unmount / tier change
   useEffect(() => {
-    const pGeo = pointsGeoRef.current;
-    const lGeo = linesGeoRef.current;
-    const pMat = pointsMatRef.current;
-    const lMat = linesMatRef.current;
-    return () => {
-      pGeo?.dispose();
-      lGeo?.dispose();
-      pMat?.dispose();
-      lMat?.dispose();
-    };
-  }, [positions, linePositions]);
+    // Observe the viewport without intercepting links or touch scrolling.
+    function move(e: PointerEvent) {
+      if (e.pointerType === "touch") return;
+      pointer.current.x = 2 * e.clientX / window.innerWidth - 1;
+      pointer.current.y = 2 * e.clientY / window.innerHeight - 1;
+    }
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
 
-  useFrame((state, delta) => {
-    if (!groupRef.current || prefersReducedMotion) return;
-
-    const clampedDelta = Math.min(delta, 0.1);
-    groupRef.current.rotation.y += clampedDelta * 0.045;
-
-    const scrollableHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const scrollProgress =
-      scrollableHeight > 0
-        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-        : 0;
-
-    // Gentle deterministic depth choreography linked to scroll + pointer
-    const targetDepthZ = -scrollProgress * 1.1;
-    groupRef.current.position.z +=
-      (targetDepthZ - groupRef.current.position.z) *
-      Math.min(1, clampedDelta * 2.5);
-
-    const targetX = scrollProgress * 0.38 + state.pointer.y * 0.12;
-    const targetRotZ = -state.pointer.x * 0.07;
-    groupRef.current.rotation.x +=
-      (targetX - groupRef.current.rotation.x) * Math.min(1, clampedDelta * 3);
-    groupRef.current.rotation.z +=
-      (targetRotZ - groupRef.current.rotation.z) * Math.min(1, clampedDelta * 3);
+  useFrame(({ clock, viewport }, delta) => {
+    const mesh = group.current;
+    if (!mesh) return;
+    const blend = 1 - Math.exp(-5 * Math.min(delta, 0.1));
+    const scroll = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    const time = clock.elapsedTime;
+    mesh.scale.setScalar(Math.min(viewport.width, viewport.height) / 8.2);
+    mesh.rotation.x += (pointer.current.y * 0.32 + scroll * 0.9 - mesh.rotation.x) * blend;
+    mesh.rotation.y += (pointer.current.x * 0.46 + Math.sin(time * 0.32) * 0.24 - mesh.rotation.y) * blend;
+    mesh.rotation.z = time * 0.055 + scroll * 0.65;
   });
 
   return (
-    <group ref={groupRef}>
-      <points>
-        <bufferGeometry ref={pointsGeoRef}>
-          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial
-          ref={pointsMatRef}
-          size={config.pointSize}
-          color={SCENE_COLOR}
-          sizeAttenuation
-        />
-      </points>
+    <group ref={group}>
       <lineSegments>
-        <bufferGeometry ref={linesGeoRef}>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[linePositions, 3]}
-          />
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[lines, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial
-          ref={linesMatRef}
-          color={SCENE_COLOR}
-          transparent
-          opacity={config.lineOpacity}
-        />
+        <lineBasicMaterial color="#111111" transparent opacity={0.48} depthWrite={false} />
       </lineSegments>
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[nodes, 3]} />
+        </bufferGeometry>
+        <pointsMaterial color="#111111" size={0.065} />
+      </points>
     </group>
   );
 }

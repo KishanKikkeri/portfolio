@@ -58,7 +58,7 @@ export const experience: ExperienceItem[] = [
     type: "volunteering",
     role: "Admission Mentor",
     organization: "Avanti Fellows",
-    startDate: "August–September (year pending confirmation)",
+    startDate: "August–September",
     summary:
       "Volunteered to mentor and provide admission guidance for Jawahar Navodaya Vidyalaya (JNV) students.",
     relatedCertificationIds: ["avanti-fellows-mentorship"],

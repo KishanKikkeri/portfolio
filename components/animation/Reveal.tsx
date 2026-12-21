@@ -2,8 +2,8 @@
 
 import { useRef, type ReactNode } from "react";
 import { useGsapContext, gsap } from "@/hooks/useGsapContext";
-import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
-import { duration, ease, distance, reducedMotion } from "@/lib/motion/tokens";
+import { getPrefersReducedMotion, usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
+import { duration, ease, distance } from "@/lib/motion/tokens";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
 
@@ -42,20 +42,18 @@ export function Reveal({
 
   useGsapContext(
     () => {
-      if (!ref.current) return;
+      if (!ref.current || getPrefersReducedMotion()) return;
 
       const offset = OFFSETS[direction];
-      const fromVars = prefersReducedMotion
-        ? { opacity: 0 }
-        : { opacity: 0, x: offset.x, y: offset.y };
+      const fromVars = { opacity: 0, x: offset.x, y: offset.y };
 
       gsap.fromTo(ref.current, fromVars, {
         opacity: 1,
         x: 0,
         y: 0,
-        duration: prefersReducedMotion ? reducedMotion.duration : duration.base,
-        ease: prefersReducedMotion ? reducedMotion.ease : ease.standard,
-        delay: prefersReducedMotion ? 0 : delay,
+        duration: duration.base,
+        ease: ease.standard,
+        delay,
         scrollTrigger:
           trigger === "scroll"
             ? {
@@ -68,6 +66,7 @@ export function Reveal({
     },
     {
       scope: ref,
+      revertOnUpdate: true,
       dependencies: [direction, trigger, delay, prefersReducedMotion],
     },
   );

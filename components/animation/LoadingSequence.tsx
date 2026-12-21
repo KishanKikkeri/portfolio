@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useGsapContext, gsap } from "@/hooks/useGsapContext";
-import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
+import { getPrefersReducedMotion } from "@/lib/motion/reduced-motion";
 import { duration, ease, stagger } from "@/lib/motion/tokens";
 
 const SYSTEMS = ["SYSTEMS", "ARCHITECTURE", "AI", "ENGINEERING"];
@@ -39,7 +39,6 @@ function markIntroPlayed(): void {
 export function LoadingSequence({ onComplete }: LoadingSequenceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   const finishOnce = () => {
     if (completedRef.current) return;
@@ -63,7 +62,7 @@ export function LoadingSequence({ onComplete }: LoadingSequenceProps) {
       if (!rootRef.current) return;
       rootRef.current.style.animation = "none";
 
-      if (prefersReducedMotion || hasPlayedIntro()) {
+      if (getPrefersReducedMotion() || hasPlayedIntro()) {
         gsap.set(rootRef.current, { opacity: 0 });
         finishOnce();
         return;

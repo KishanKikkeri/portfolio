@@ -1,3 +1,4 @@
+import { ProjectArtwork } from "./ProjectArtwork";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { ProjectStatusBadge } from "@/components/projects/ProjectStatusBadge";
@@ -5,7 +6,7 @@ import { PROJECT_CATEGORY_LABELS, type Project } from "@/data/types";
 
 const MAX_VISIBLE_TECH = 5;
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, illustrated = false }: { project: Project; illustrated?: boolean }) {
   const visibleTech = project.techStack.slice(0, MAX_VISIBLE_TECH);
   const remainingCount = project.techStack.length - visibleTech.length;
 
@@ -15,6 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
         href={`/projects/${project.slug}`}
         className="group flex h-full flex-col"
       >
+        {illustrated && <ProjectArtwork slug={project.slug} />}
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-widest text-muted">
           <span>{PROJECT_CATEGORY_LABELS[project.category]}</span>
           {project.detailLevel === "case-study" ? (

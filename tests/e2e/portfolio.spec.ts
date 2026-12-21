@@ -200,3 +200,23 @@ for (const route of ["/", "/projects", "/projects/vision", "/skills", "/profile"
     ).toEqual([]);
   });
 }
+
+test("résumé keeps the applicant name in print and omits navigation", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  await page.goto("/resume");
+  await expect(page.locator("article h1")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
+  await expect(page.getByText("public/documents/kishan-resume.pdf")).toHaveCount(0);
+});
+
+test("reduced motion keeps hero artwork separate from the introduction", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const hero = page.locator("main section").first();
+  await expect(hero.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("[data-loading-fallback]")).toBeHidden();
+  await expect(page.locator("main section").last().locator("h2 span").first()).toHaveCSS("opacity", "1");
+  const art = await hero.locator("svg").boundingBox();
+  const intro = await hero.locator("div").first().boundingBox();
+  expect(art && intro && (art.x >= intro.x + intro.width - 1 || art.y >= intro.y + intro.height - 1)).toBeTruthy();
+});

@@ -36,7 +36,7 @@ export function NavBar() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-subtle bg-background/95 backdrop-blur-sm print:hidden">
+    <header className="site-header sticky top-0 z-30 border-b border-subtle bg-background/95 backdrop-blur-sm print:hidden">
       <nav
         aria-label="Primary"
         className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
@@ -91,7 +91,8 @@ export function NavBar() {
       {menuOpen ? (
         <div
           id="mobile-nav-menu"
-          className="border-t border-subtle bg-background px-4 py-5 sm:px-6 lg:hidden"
+          data-lenis-prevent
+          className="max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain border-t border-subtle bg-background px-4 py-5 sm:px-6 lg:hidden"
         >
           <ul className="flex flex-col gap-3 text-sm">
             {navItems.map((item) => {

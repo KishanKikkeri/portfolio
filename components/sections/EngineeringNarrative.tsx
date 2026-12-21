@@ -29,7 +29,7 @@ const CAPABILITIES = [
 
 export function EngineeringNarrative() {
   return (
-    <section className="border-t border-subtle py-24">
+    <section className="border-t border-subtle py-14 sm:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>

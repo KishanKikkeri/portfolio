@@ -2,8 +2,8 @@
 
 import { Fragment, useCallback, useRef } from "react";
 import { useGsapContext, gsap } from "@/hooks/useGsapContext";
-import { usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
-import { duration, ease, stagger, distance, reducedMotion } from "@/lib/motion/tokens";
+import { getPrefersReducedMotion, usePrefersReducedMotion } from "@/lib/motion/reduced-motion";
+import { duration, ease, stagger, distance } from "@/lib/motion/tokens";
 
 type AllowedTag = "h1" | "h2" | "h3" | "h4" | "p" | "span";
 
@@ -60,18 +60,18 @@ export function TextReveal({
     () => {
       const targets =
         containerRef.current?.querySelectorAll<HTMLElement>("[data-reveal-word]");
-      if (!targets || targets.length === 0) return;
+      if (!targets || targets.length === 0 || getPrefersReducedMotion()) return;
 
       gsap.fromTo(
         targets,
-        prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: distance.small },
+        { opacity: 0, y: distance.small },
         {
           opacity: 1,
           y: 0,
-          duration: prefersReducedMotion ? reducedMotion.duration : duration.fast,
-          ease: prefersReducedMotion ? reducedMotion.ease : ease.enter,
-          delay: prefersReducedMotion ? 0 : delay,
-          stagger: prefersReducedMotion ? 0 : stagger.words,
+          duration: duration.fast,
+          ease: ease.enter,
+          delay,
+          stagger: stagger.words,
           scrollTrigger:
             trigger === "scroll"
               ? {
@@ -85,6 +85,7 @@ export function TextReveal({
     },
     {
       scope: containerRef,
+      revertOnUpdate: true,
       dependencies: [text, trigger, delay, prefersReducedMotion],
     },
   );

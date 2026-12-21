@@ -46,13 +46,6 @@ export default function ResumePage() {
         </div>
       </div>
 
-      {!pdfAvailable ? (
-        <p className="mb-8 rounded-lg border border-subtle bg-surface px-4 py-3 text-xs text-muted print:hidden">
-          An approved standalone PDF file has not yet been placed at{" "}
-          <code>public/documents/kishan-resume.pdf</code>. Below is a verified,
-          print-friendly HTML summary built directly from portfolio data.
-        </p>
-      ) : null}
 
       <article className="space-y-8 text-sm leading-relaxed">
         <header className="border-b border-subtle pb-5">
