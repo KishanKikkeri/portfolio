@@ -1,53 +1,38 @@
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animation/Reveal";
 import { TextReveal } from "@/components/animation/TextReveal";
-import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getFeaturedProjects, projects } from "@/data/projects";
+import { ProjectStage } from "./ProjectStage";
 
 export function SelectedSystems() {
-  const featured = getFeaturedProjects();
-
+  const entries = getFeaturedProjects().map(
+    ({ slug, name, techStack, tagline }) => ({
+      slug,
+      name,
+      techStack,
+      tagline,
+    }),
+  );
   return (
-    <section className="border-t border-subtle py-14 sm:py-24">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Reveal>
-              <p className="text-xs uppercase tracking-widest text-muted">
-                Selected Systems
-              </p>
-            </Reveal>
-            <TextReveal
-              as="h2"
-              delay={0.1}
-              text="Featured Case Studies"
-              className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
-            />
-            <Reveal delay={0.15}>
-              <p className="mt-3 max-w-2xl text-sm text-muted">
-                Explore how I coordinate agents, trace relationships in data, and test AI workflows.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.15}>
-            <Link
-              href="/projects"
-              className="text-sm underline-offset-4 hover:underline"
-            >
-              View all {projects.length} projects →
-            </Link>
-          </Reveal>
+    <section id="work" className="chapter">
+      <div className="chapter-head">
+        <div>
+          <p className="micro">02 / Projects</p>
+          <TextReveal as="h2" text="Selected systems" className="headline" />
         </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {featured.map((project, idx) => (
-            <Reveal key={project.slug} delay={0.07 * idx}>
-              <ProjectCard project={project} illustrated />
-            </Reveal>
-          ))}
-        </div>
-      </Container>
+        <Link href="/projects">All {projects.length} projects →</Link>
+      </div>
+      <ProjectStage entries={entries} />
+      <noscript>
+        {entries.map((p) => (
+          <Link
+            className="block py-3"
+            key={p.slug}
+            href={"/projects/" + p.slug}
+          >
+            {p.name} →
+          </Link>
+        ))}
+      </noscript>
     </section>
   );
 }

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #111111;
-  --color-muted: #6b6b6b;
-  --color-subtle: #e5e5e5;
-  --color-surface: #fafafa;
-  --color-surface-hover: #f3f3f3;
-  --color-border-strong: #c9c9c9;
+  --color-background: #06080e;
+  --color-foreground: #f2f5ff;
+  --color-muted: #a9b4ca;
+  --color-subtle: #273143;
+  --color-surface: #0e1420;
+  --color-surface-hover: #161f30;
+  --color-border-strong: #748bb2;
 
-  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -67,6 +67,7 @@ body {
 }
 
 @media print {
+  :root { --color-background:#fff; --color-foreground:#111; --color-muted:#444; --color-surface:#fff; color-scheme:light; }
   .site-header,
   footer,
   [data-loading-fallback] {

@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useGsapContext, gsap } from "@/hooks/useGsapContext";
 import { getPrefersReducedMotion } from "@/lib/motion/reduced-motion";
-import { duration, ease, stagger } from "@/lib/motion/tokens";
+import { duration, ease } from "@/lib/motion/tokens";
 
-const SYSTEMS = ["SYSTEMS", "ARCHITECTURE", "AI", "ENGINEERING"];
 const SESSION_KEY = "kishan-portfolio:intro-played";
 
 interface LoadingSequenceProps {
@@ -81,15 +80,17 @@ export function LoadingSequence({ onComplete }: LoadingSequenceProps) {
           ease: ease.enter,
         })
         .from(
-          "[data-loading-row]",
+          "[data-orbit-ring]",
           {
+            rotation: -110,
+            scale: 0.35,
+            transformOrigin: "center",
             opacity: 0,
-            x: -6,
-            duration: 0.3,
+            duration: 0.55,
+            stagger: 0.06,
             ease: ease.enter,
-            stagger: stagger.items * 0.7,
           },
-          "-=0.15",
+          0,
         )
         .to(rootRef.current, {
           opacity: 0,
@@ -108,17 +109,23 @@ export function LoadingSequence({ onComplete }: LoadingSequenceProps) {
       data-loading-fallback
       className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background font-display text-foreground print:hidden"
     >
-      <p data-loading-title className="text-xs uppercase tracking-[0.3em] text-foreground">
+      <svg
+        width="120"
+        height="96"
+        viewBox="-60 -48 120 96"
+        fill="none"
+        stroke="#b1d4ff"
+      >
+        <circle r="5" fill="white" />
+        {[-35, 0, 35].map((angle) => (
+          <g key={angle} transform={`rotate(${angle})`}>
+            <ellipse data-orbit-ring rx="49" ry="15" strokeWidth=".8" />
+          </g>
+        ))}
+      </svg>
+      <p data-loading-title className="micro">
         KISHAN N PRASAD
       </p>
-      <div className="flex flex-col gap-1 text-[11px] uppercase tracking-widest text-muted">
-        {SYSTEMS.map((system) => (
-          <p key={system} data-loading-row className="flex justify-between gap-10">
-            <span>{system}</span>
-            <span>Ready</span>
-          </p>
-        ))}
-      </div>
     </div>
   );
 }

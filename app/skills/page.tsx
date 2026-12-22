@@ -18,7 +18,7 @@ export default function SkillsPage() {
       <PageHeader
         eyebrow="Capabilities"
         title="Technical Skills"
-        description="Select any capability to inspect whether it is backed by project repositories, academic foundations, or ongoing learning — no arbitrary percentages or invented years of experience."
+        description="Choose a skill to see where I’ve used it. Select a project in the map to explore the implementation."
       />
       <SkillsExplorer categories={skillCategories} projects={projects} />
 

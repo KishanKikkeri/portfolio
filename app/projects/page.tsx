@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="Selected Systems & Archive"
         title="Projects"
-        description="Deep technical case studies and concise project records across multi-agent orchestration, applied AI, data engineering, cloud infrastructure, and computer science fundamentals."
+        description="Browse the systems I’ve built, from AI agents and retrieval pipelines to healthcare software and simulation tools."
       />
       <ProjectsArchive projects={projects} />
     </Container>

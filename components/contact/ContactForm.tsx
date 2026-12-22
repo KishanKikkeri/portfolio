@@ -92,7 +92,7 @@ export function ContactForm({
             </p>
             <a
               href={`mailto:${contactEmail}`}
-              className="mt-1 inline-block font-display text-lg font-semibold underline-offset-4 hover:underline"
+              className="mt-1 inline-block break-all font-display text-lg font-semibold underline-offset-4 hover:underline"
             >
               {contactEmail}
             </a>

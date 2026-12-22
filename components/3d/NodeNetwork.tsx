@@ -60,13 +60,13 @@ export function NodeNetwork({
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[lines, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#111111" transparent opacity={0.48} depthWrite={false} />
+        <lineBasicMaterial color="#a4caff" transparent opacity={0.64} depthWrite={false} />
       </lineSegments>
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[nodes, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#111111" size={0.065} />
+        <pointsMaterial color="#a4caff" size={0.065} />
       </points>
     </group>
   );

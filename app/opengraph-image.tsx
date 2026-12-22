@@ -15,11 +15,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#ffffff",
-          color: "#111111",
+          backgroundColor: "#070b14",
+          color: "#edf3ff",
           padding: "72px",
           fontFamily: "system-ui, sans-serif",
-          border: "1px solid #e5e5e5",
+          border: "1px solid #273143",
         }}
       >
         <div
@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
             fontSize: 20,
             letterSpacing: "0.2em",
             textTransform: "uppercase",
-            color: "#6b6b6b",
+            color: "#a6c8f9",
           }}
         >
           <span>{siteMetadata.role}</span>
@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 30,
-              color: "#6b6b6b",
+              color: "#a6c8f9",
               maxWidth: "900px",
               lineHeight: 1.35,
             }}
@@ -65,14 +65,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #e5e5e5",
+            borderTop: "1px solid #273143",
             paddingTop: "28px",
             fontSize: 22,
-            color: "#6b6b6b",
+            color: "#a6c8f9",
           }}
         >
           <span>{siteMetadata.institution}</span>
-          <span style={{ color: "#111111" }}>github.com/KishanKikkeri</span>
+          <span style={{ color: "#edf3ff" }}>github.com/KishanKikkeri</span>
         </div>
       </div>
     ),

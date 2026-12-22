@@ -34,7 +34,7 @@ export default function CertificationsPage() {
       <PageHeader
         eyebrow="Credentials"
         title="Certifications & Training"
-        description="Structured learning completions, internship credentials, and volunteering recognition — accurately categorized separately from professional licensing."
+        description="Cloud training with Google, aerospace research at OrbitX and student mentorship through Avanti Fellows."
       />
 
       <div className="flex flex-col gap-12">

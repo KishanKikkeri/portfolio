@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/Arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { ProjectSection } from "@/components/projects/ProjectSection";
 import { ProjectListSection } from "@/components/projects/ProjectListSection";
 import { ProjectStatusBadge } from "@/components/projects/ProjectStatusBadge";
 import { ArchitectureDiagramView } from "@/components/projects/ArchitectureDiagramView";
-import { FlagshipArtwork } from "@/components/media/FlagshipArtwork";
+import { ProjectWorld } from "@/components/3d/ProjectWorld";
 import { getProjectRepoMetadata } from "@/lib/github";
 import {
   buildBreadcrumbJsonLd,
@@ -143,7 +144,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-foreground bg-foreground px-5 py-2 text-xs uppercase tracking-widest text-background transition-opacity hover:opacity-85"
               >
-                Source Code (GitHub) ↗
+                Source Code (GitHub) <ExternalArrow/>
               </a>
             ) : null}
             {project.links.liveDemo ? (
@@ -153,7 +154,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-subtle px-5 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:border-foreground"
               >
-                Live Deployment ↗
+                Live Deployment <ExternalArrow/>
               </a>
             ) : null}
             {project.links.other?.map((link) => (
@@ -164,7 +165,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-subtle px-5 py-2 text-xs uppercase tracking-widest text-muted transition-colors hover:border-foreground hover:text-foreground"
               >
-                {link.label} ↗
+                {link.label} <ExternalArrow/>
               </a>
             ))}
           </div>
@@ -180,7 +181,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         ) : null}
       </header>
 
-      <FlagshipArtwork slug={project.slug} className="mt-10" />
+      {project.featured && <div className="project-banner star-panel"><ProjectWorld slug={project.slug}/></div>}
 
       <div className="mt-12 flex flex-col gap-12">
         {project.evaluation?.length ? (

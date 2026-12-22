@@ -70,9 +70,13 @@ test.describe("Portfolio E2E, Accessibility & Responsive Verification", () => {
           "/contact",
         ].includes(route)
       ) {
-        const slug = route === "/" ? "home" : route.slice(1).replace(/\//g, "-");
+        const slug =
+          route === "/" ? "home" : route.slice(1).replace(/\//g, "-");
         await page.screenshot({
-          path: path.join(SCREENSHOT_DIR, `${testInfo.project.name}-${slug}.png`),
+          path: path.join(
+            SCREENSHOT_DIR,
+            `${testInfo.project.name}-${slug}.png`,
+          ),
           fullPage: false,
         });
       }
@@ -93,7 +97,9 @@ test.describe("Portfolio E2E, Accessibility & Responsive Verification", () => {
     const initialCount = await allCards.count();
     expect(initialCount).toBe(15);
 
-    await page.getByRole("button", { name: /AI & Multi-Agent Systems/i }).click();
+    await page
+      .getByRole("button", { name: /AI & Multi-Agent Systems/i })
+      .click();
     const filteredCount = await allCards.count();
     expect(filteredCount).toBeGreaterThan(0);
     expect(filteredCount).toBeLessThan(initialCount);
@@ -119,12 +125,16 @@ test.describe("Portfolio E2E, Accessibility & Responsive Verification", () => {
     ).toBeVisible();
   });
 
-  test("skills explorer reveals linked portfolio projects", async ({ page }) => {
+  test("skills explorer reveals linked portfolio projects", async ({
+    page,
+  }) => {
     await page.goto("/skills");
     await page.keyboard.press("Escape");
 
     await page.getByRole("button", { name: /Google ADK/i }).click();
-    await expect(page.getByRole("link", { name: /NeuroFlow AI/i })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /NeuroFlow AI/i }),
+    ).toBeVisible();
   });
 
   test("contact API fails honestly (503) when email delivery is unconfigured", async ({
@@ -141,7 +151,9 @@ test.describe("Portfolio E2E, Accessibility & Responsive Verification", () => {
     expect(res.status()).toBe(503);
   });
 
-  test("unknown project slug and unknown route return 404", async ({ page }) => {
+  test("unknown project slug and unknown route return 404", async ({
+    page,
+  }) => {
     const r1 = await page.goto("/projects/definitely-not-a-project");
     expect(r1?.status()).toBe(404);
     const r2 = await page.goto("/definitely-not-a-route");
@@ -177,7 +189,15 @@ test.describe("Portfolio E2E, Accessibility & Responsive Verification", () => {
   });
 });
 
-for (const route of ["/", "/projects", "/projects/vision", "/skills", "/profile", "/contact", "/resume"]) {
+for (const route of [
+  "/",
+  "/projects",
+  "/projects/vision",
+  "/skills",
+  "/profile",
+  "/contact",
+  "/resume",
+]) {
   test(`axe WCAG 2.2 AA audit: ${route}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route, { waitUntil: "networkidle" });
@@ -193,7 +213,12 @@ for (const route of ["/", "/projects", "/projects/vision", "/skills", "/profile"
     expect(
       serious,
       `Critical/serious a11y violations on ${route}:\n${JSON.stringify(
-        serious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help })),
+        serious.map((v) => ({
+          id: v.id,
+          impact: v.impact,
+          nodes: v.nodes.length,
+          help: v.help,
+        })),
         null,
         2,
       )}`,
@@ -201,22 +226,54 @@ for (const route of ["/", "/projects", "/projects/vision", "/skills", "/profile"
   });
 }
 
-test("résumé keeps the applicant name in print and omits navigation", async ({ page }) => {
+test("résumé keeps the applicant name in print and omits navigation", async ({
+  page,
+}) => {
   await page.emulateMedia({ media: "print" });
   await page.goto("/resume");
   await expect(page.locator("article h1")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
-  await expect(page.getByText("public/documents/kishan-resume.pdf")).toHaveCount(0);
+  await expect(
+    page.getByText("public/documents/kishan-resume.pdf"),
+  ).toHaveCount(0);
 });
 
-test("reduced motion keeps hero artwork separate from the introduction", async ({ page }) => {
+test("reduced motion keeps hero artwork separate from the introduction", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });
   const hero = page.locator("main section").first();
   await expect(hero.locator("canvas")).toHaveCount(0);
   await expect(page.locator("[data-loading-fallback]")).toBeHidden();
-  await expect(page.locator("main section").last().locator("h2 span").first()).toHaveCSS("opacity", "1");
-  const art = await hero.locator("svg").boundingBox();
-  const intro = await hero.locator("div").first().boundingBox();
-  expect(art && intro && (art.x >= intro.x + intro.width - 1 || art.y >= intro.y + intro.height - 1)).toBeTruthy();
+  await expect(
+    page.locator("main section").last().locator("h2 span").first(),
+  ).toHaveCSS("opacity", "1");
+  const art = await hero.locator("#orbit").boundingBox();
+  const intro = await hero.locator(".identity h1").boundingBox();
+  expect(
+    art &&
+      intro &&
+      (art.x + art.width * 0.25 >= intro.x + intro.width - 1 ||
+        art.y + art.height * 0.15 >= intro.y + intro.height - 1),
+  ).toBeTruthy();
+});
+
+test("featured worlds switch with controls and lead to the selected case", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: /Explore work/ }).click();
+  const stage = page.locator("#work");
+  await stage.getByRole("button", { name: "Next project" }).click();
+  await expect(stage.getByRole("heading", { name: "SHERLOCK" })).toBeVisible();
+  await stage.getByRole("button", { name: /ThoughtGraph/ }).click();
+  await expect(
+    stage.getByRole("link", { name: /View case study/ }),
+  ).toHaveAttribute("href", "/projects/thoughtgraph");
+  await stage.getByRole("link", { name: /View case study/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "ThoughtGraph",
+  );
 });

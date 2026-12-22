@@ -49,14 +49,14 @@ export function ArchitectureDiagramView({
         aria-label={`${diagram.title}. ${diagram.layers
           .map((l) => `${l.label}: ${l.nodes.map((n) => n.title).join(", ")}`)
           .join(". ")}`}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-3 flow-layers"
       >
         {diagram.layers.map((layer, layerIndex) => {
           const isActive = focusedLayerId === layer.id;
           const isDimmed = focusedLayerId !== null && !isActive;
 
           return (
-            <div key={layer.id} className="flex flex-col gap-3">
+            <div key={layer.id} className="flex flex-col gap-3 flow-layers">
               <button
                 type="button"
                 aria-pressed={isActive}
@@ -67,9 +67,9 @@ export function ArchitectureDiagramView({
                 }
                 className={`w-full rounded-md border bg-background p-4 text-left transition-all ${
                   isActive
-                    ? "border-foreground shadow-sm"
+                    ? "border-foreground shadow-sm ring-2 ring-blue-300"
                     : "border-subtle hover:border-border-strong"
-                } ${isDimmed ? "opacity-45" : "opacity-100"}`}
+                } ${isDimmed ? "opacity-75" : "opacity-100"}`}
               >
                 <p className="mb-3 text-[11px] font-medium uppercase tracking-widest text-muted">
                   {String(layerIndex + 1).padStart(2, "0")} · {layer.label}

@@ -18,7 +18,7 @@ export default function ExperiencePage() {
       <PageHeader
         eyebrow="Experience"
         title="Leadership, Research & Service"
-        description="Structured archive clearly distinguishing institutional leadership, committee participation, research internship exposure, and volunteering."
+        description="My work in student leadership, aerospace research and mentorship."
       />
 
       <div className="relative flex flex-col gap-6 border-l border-subtle pl-6 sm:pl-8">

@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/Arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -84,7 +85,7 @@ export default function ProfilePage() {
             rel="noopener noreferrer"
             className="rounded-full border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-85"
           >
-            GitHub ↗
+            GitHub <ExternalArrow/>
           </a>
           <Link
             href="/resume"

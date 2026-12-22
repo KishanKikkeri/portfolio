@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Constellation } from "./Constellation";
 import { Card } from "@/components/ui/Card";
 import {
   SKILL_USAGE_LABELS,
@@ -46,7 +46,7 @@ export function SkillsExplorer({ categories, projects }: SkillsExplorerProps) {
   return (
     <div className="flex flex-col gap-10">
       {selected ? (
-        <Card className="bg-surface">
+        <Card className="bg-surface skill-focus">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-muted">
@@ -73,20 +73,10 @@ export function SkillsExplorer({ categories, projects }: SkillsExplorerProps) {
                 <p className="text-xs uppercase tracking-widest text-muted">
                   Evidence in Portfolio Projects ({linkedProjects.length})
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {linkedProjects.map((project) => (
-                    <Link
-                      key={project.slug}
-                      href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-background px-3.5 py-1.5 text-sm transition-colors hover:border-foreground"
-                    >
-                      <span>{project.name}</span>
-                      <span aria-hidden="true" className="text-muted">
-                        →
-                      </span>
-                    </Link>
-                  ))}
-                </div>
+                <Constellation
+                  name={selected.skill.name}
+                  projects={linkedProjects}
+                />
               </div>
             ) : (
               <p className="text-sm text-muted">
@@ -141,9 +131,17 @@ export function SkillsExplorer({ categories, projects }: SkillsExplorerProps) {
                     <button
                       type="button"
                       aria-pressed={isSelected}
-                      onClick={() =>
-                        setSelected({ categoryName: category.name, skill })
-                      }
+                      onClick={() => {
+                        setSelected({ categoryName: category.name, skill });
+                        document.querySelector(".skill-focus")?.scrollIntoView({
+                          behavior: window.matchMedia(
+                            "(prefers-reduced-motion: reduce)",
+                          ).matches
+                            ? "instant"
+                            : "smooth",
+                          block: "start",
+                        });
+                      }}
                       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors ${
                         isSelected
                           ? "border-foreground bg-foreground text-background"
@@ -165,9 +163,7 @@ export function SkillsExplorer({ categories, projects }: SkillsExplorerProps) {
                       <span>{skill.name}</span>
                       {skill.projectSlugs?.length ? (
                         <span
-                          className={
-                            isSelected ? "opacity-75" : "text-muted"
-                          }
+                          className={isSelected ? "opacity-75" : "text-muted"}
                         >
                           {skill.projectSlugs.length}
                         </span>

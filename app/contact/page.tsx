@@ -21,7 +21,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch"
-        description="Explore my work on GitHub or use the links below to review my experience."
+        description="For engineering opportunities, collaborations or questions about a project, email me or reach out on LinkedIn."
       />
 
       <section aria-labelledby="confirmed-links-heading" className="mb-10">

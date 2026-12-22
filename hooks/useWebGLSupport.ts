@@ -11,9 +11,7 @@ function detectWebGL(): WebGLSupport {
   try {
     const canvas = document.createElement("canvas");
     const context =
-      canvas.getContext("webgl2") ||
-      canvas.getContext("webgl") ||
-      canvas.getContext("experimental-webgl");
+      canvas.getContext("webgl2");
     cached = context ? "supported" : "unsupported";
   } catch {
     cached = "unsupported";

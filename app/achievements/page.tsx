@@ -19,7 +19,7 @@ export default function AchievementsPage() {
       <PageHeader
         eyebrow="Evidence"
         title="Achievements & Recognition"
-        description="Highlights across cloud builder recognition, AI competitions, debate championships, local engineering validations, academics, and campus sports leadership."
+        description="Highlights from Google Cloud, PromptWars, engineering challenges and competitive speaking."
       />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

@@ -15,6 +15,7 @@ import {
 } from "@/lib/structured-data";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./cinema.css";
 
 const isLocalSiteUrl = siteMetadata.siteUrl.includes("localhost");
 
