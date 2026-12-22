@@ -9,7 +9,7 @@ import { EXPERIENCE_TYPE_LABELS } from "@/data/types";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Institutional leadership, research internship, committee membership, and volunteering experience of Kishan Kikkeri.",
+    "Institutional leadership, research internship, committee membership, and volunteering experience of KISHAN N PRASAD.",
 };
 
 export default function ExperiencePage() {

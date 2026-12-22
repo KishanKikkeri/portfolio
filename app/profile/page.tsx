@@ -19,7 +19,7 @@ import { EXPERIENCE_TYPE_LABELS } from "@/data/types";
 export const metadata: Metadata = {
   title: "Engineering Profile",
   description:
-    "Fast, information-dense recruiter overview of Kishan Kikkeri — AI & Software Engineering, projects, achievements, leadership, credentials, and skills.",
+    "Fast, information-dense recruiter overview of KISHAN N PRASAD — AI & Software Engineering, projects, achievements, leadership, credentials, and skills.",
 };
 
 const EVIDENCE_METRICS = [

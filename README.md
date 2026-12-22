@@ -1,6 +1,6 @@
-# Kishan Kikkeri — Engineering Portfolio
+# KISHAN N PRASAD — Engineering Portfolio
 
-Production-ready portfolio website for **Kishan Kikkeri** — AI & Software Engineering, Intelligent Systems, and Multi-Agent Architectures.
+Production-ready portfolio website for **KISHAN N PRASAD** — AI & Software Engineering, Intelligent Systems, and Multi-Agent Architectures.
 
 Built with Next.js 16.5.3 (App Router, Turbopack), React 19, TypeScript 5.9 (strict), Tailwind CSS v4, GSAP 3 + ScrollTrigger, Lenis smooth scroll, and Three.js / React Three Fiber.
 

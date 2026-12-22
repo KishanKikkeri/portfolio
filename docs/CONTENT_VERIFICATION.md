@@ -16,7 +16,6 @@ Internal tracking document recording provenance, repository evidence, verificati
 
 | Content Item | Source | Status | Public Display | Notes / Missing Material |
 |---|---|---|---|---|
-| Display Name: `Kishan Kikkeri` vs repo title `Kishan N Prasad` | Directive §3 (`Kishan Kikkeri`); initial `data/site.ts` (`Kishan N Prasad`) | Requires confirmation | `Kishan Kikkeri` (per §3) | Confirm preferred canonical full name for public display and metadata. |
 | Positioning: AI & Software Engineering / Intelligent Systems / Multi-Agent Architectures | Directive §3 | User supplied | Yes | Avoids fabricated corporate job title. |
 | Education: B.Tech CSE, IIIT Vadodara — International Campus Diu (2024–2028) | Directive §3 & §27 | User supplied | Yes | No CGPA, GPA, or rank invented. |
 | GitHub Profile: `https://github.com/KishanKikkeri` | Directive §3 + GitHub API (200 OK, 20 public repos) | Repository verified | Yes | — |

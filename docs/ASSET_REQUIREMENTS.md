@@ -40,7 +40,6 @@ Consolidated inventory of missing media, documents, and external URLs reserved f
 - **Credential Verification URLs** — Official public verification links for Google Cloud tracks (confirm whether credential ID `2025H2S10GENAI-SR300129` should be displayed publicly).
 - **Academic Verification** — Optional transcript confirmation for reported DAA and OOP scores (if desired for recruiter materials).
 - **Avanti Fellows Exact Year** — Confirmation of August–September mentoring year.
-- **Name Canonicalization** — Confirm `Kishan Kikkeri` vs `Kishan N Prasad` as final display name.
 
 ## External Profiles & Deployment URLs (Phase 7)
 

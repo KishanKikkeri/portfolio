@@ -266,6 +266,8 @@ export type SocialPlatform =
   | "linkedin"
   | "instagram"
   | "email"
+  | "phone"
+  | "whatsapp"
   | "resume"
   | "other";
 

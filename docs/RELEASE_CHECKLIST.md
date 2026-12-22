@@ -25,5 +25,5 @@
 | Add approved résumé PDF | P2 | Optional | `public/documents/kishan-resume.pdf` | No (print-friendly `/resume` active) |
 | Capture real project screenshots (synthetic data for SHERLOCK) | P2 | Optional | `public/images/projects/` | No (architecture diagrams active) |
 | Add professional portrait & certificate scans | P2 | Optional | `public/images/profile/`, `public/images/certifications/` | No |
-| Confirm canonical name (`Kishan Kikkeri` vs `Kishan N Prasad`), Avanti Fellows year, and BidSnap template attribution | P2 | Optional | `data/` + `docs/CONTENT_VERIFICATION.md` | No |
+| Confirm Avanti Fellows year, and BidSnap template attribution | P2 | Optional | `data/` + `docs/CONTENT_VERIFICATION.md` | No |
 | Enable Plausible analytics (`NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible`) | P2 | Optional | Vercel Env Vars | No |

@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "AI, multi-agent, full-stack, data engineering, cloud, and scientific computing systems built by Kishan Kikkeri.",
+    "AI, multi-agent, full-stack, data engineering, cloud, and scientific computing systems built by KISHAN N PRASAD.",
 };
 
 export default function ProjectsPage() {

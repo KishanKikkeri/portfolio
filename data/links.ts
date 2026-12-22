@@ -9,8 +9,10 @@ import type { SocialLink } from "./types";
  */
 export const EXTERNAL_LINKS = {
   githubProfile: "https://github.com/KishanKikkeri",
-  linkedinProfile: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || undefined,
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined,
+  linkedinProfile: "https://www.linkedin.com/in/kishan-n-prasad/",
+  contactEmail: "kishan.n.kikkeri@gmail.com",
+  phone: "+919535616607",
+  whatsappUrl: "https://wa.me/919535616607",
   resumePdfPublicPath: "/documents/kishan-resume.pdf",
   repositories: {
     vision:
@@ -65,6 +67,11 @@ export function getConfiguredSocialLinks(): SocialLink[] {
       url: `mailto:${EXTERNAL_LINKS.contactEmail}`,
     });
   }
+
+  links.push(
+    { platform: "phone", label: "+91-9535616607", url: `tel:${EXTERNAL_LINKS.phone}` },
+    { platform: "whatsapp", label: "WhatsApp", url: EXTERNAL_LINKS.whatsappUrl },
+  );
 
   return links;
 }

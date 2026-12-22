@@ -109,7 +109,7 @@ export function LoadingSequence({ onComplete }: LoadingSequenceProps) {
       className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background font-display text-foreground print:hidden"
     >
       <p data-loading-title className="text-xs uppercase tracking-[0.3em] text-foreground">
-        Kishan Kikkeri
+        KISHAN N PRASAD
       </p>
       <div className="flex flex-col gap-1 text-[11px] uppercase tracking-widest text-muted">
         {SYSTEMS.map((system) => (
